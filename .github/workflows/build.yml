@@ -19,7 +19,7 @@ jobs:
           sed -i 's/entity\.getPos()/entity.getEntityPos()/g; s/living\.getPos()/living.getEntityPos()/g' src/client/java/com/maseffects/blackhole/client/MasBlackHoleClient.java
           sed -i 's/client\.player\.getPos()/client.player.getEntityPos()/g' src/client/java/com/maseffects/blackhole/client/vfx/CameraShakeManager.java
           sed -i 's/world\.playSound(/world.playSoundClient(/g' src/client/java/com/maseffects/blackhole/client/vfx/BlackHoleInstance.java
-          sed -i 's/RenderLayers\.lightning()/RenderLayers.LIGHTNING/g; s/RenderLayers\.entityTranslucentEmissive(\([A-Z_]*\))/RenderLayers.entityTranslucentEmissive(\1, false)/g' src/client/java/com/maseffects/blackhole/client/vfx/BlackHoleRenderer.java
+          sed -i 's/RenderLayers\.entityTranslucentEmissive(\([A-Z_]*\))/RenderLayers.entityTranslucentEmissive(\1, false)/g' src/client/java/com/maseffects/blackhole/client/vfx/BlackHoleRenderer.java
 
       - name: Convert Sounds to OGG
         run: |
