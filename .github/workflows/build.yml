@@ -1,0 +1,46 @@
+name: Build MAS Black Hole Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip Project
+        run: unzip -o MAS_EFFECTS_V2_BLACK_HOLE*.zip
+
+      - name: Convert Sounds to OGG
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          cd MAS_EFFECTS_V2_BLACK_HOLE
+          chmod +x convert_sounds.sh
+          ./convert_sounds.sh
+          sed -i 's/loom_version=.*/loom_version=1.14.5/' gradle.properties
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Build Mod JAR
+        working-directory: MAS_EFFECTS_V2_BLACK_HOLE
+        run: gradle build --no-daemon
+
+      - name: Upload Compiled Mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: mas-effects-v2-black-hole-1.21.11
+          path: |
+            MAS_EFFECTS_V2_BLACK_HOLE/build/libs/*.jar
+            !MAS_EFFECTS_V2_BLACK_HOLE/build/libs/*-sources.jar
+            
